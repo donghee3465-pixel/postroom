@@ -44,7 +44,7 @@
 "use strict";
 const $ = id => document.getElementById(id);
 const canvas = $("preview");
-const ctx = canvas.getContext("2d");
+const ctx = canvas.getContext("2d",{willReadFrequently:true});
 const dimensions = Object.freeze({"1:1":[1080,1080],"4:5":[1080,1350],"9:16":[1080,1920]});
 const demos = Object.freeze({
   citrus:{art:"citrus",text:"주말엔\n나를 충전",ratio:"4:5",x:50,y:35,size:145,color:"#fff2cc",image:null},
@@ -165,6 +165,7 @@ function draw() {
   const [w,h]=dimensions[state.ratio];
   if(canvas.width!==w) canvas.width=w;
   if(canvas.height!==h) canvas.height=h;
+  ctx.save();
   ctx.clearRect(0,0,w,h);
   if(bitmap) {
     const scale=Math.max(w/bitmap.width,h/bitmap.height);
@@ -191,7 +192,12 @@ function draw() {
       ctx.fillText(line,centerX,y);
     });
   }
+  ctx.restore();
   $("dimensions").textContent=w+" × "+h+" px";
+  resizePreview();
+}
+function resizePreview() {
+  const {width:w,height:h}=canvas;
   const stage=canvas.parentElement;
   const shown=Math.max(1,Math.min((stage.clientWidth-40)/w,(stage.clientHeight-40)/h,1));
   canvas.style.width=Math.round(w*shown)+"px";
@@ -482,7 +488,7 @@ $("json").addEventListener("change",event=>{
   event.target.value="";
   if(file) templateAction(()=>importTemplates(file));
 });
-new ResizeObserver(draw).observe(canvas.parentElement);
+new ResizeObserver(resizePreview).observe(canvas.parentElement);
 if(document.fonts) document.fonts.ready.then(draw);
 renderTemplates();
 readTemplates().then(items=>{templates=items;renderTemplates();}).catch(()=>notice("이 브라우저에서 템플릿 저장소를 열 수 없습니다.",true));
@@ -530,18 +536,19 @@ sync();
   }
   async function output() {
     capture=null;
+    const {width,height}=canvas;
+    const original=ctx.getImageData(0,0,width,height).data;
     $("download").click();
     await wait(()=>capture);
     const blob=await capture;
     const result=await createImageBitmap(blob);
-    assert(result.width===canvas.width && result.height===canvas.height,"해상도 불일치");
+    assert(result.width===width && result.height===height,"해상도 불일치");
     const checkCanvas=document.createElement("canvas");
     checkCanvas.width=result.width;checkCanvas.height=result.height;
-    const checkCtx=checkCanvas.getContext("2d");
+    const checkCtx=checkCanvas.getContext("2d",{willReadFrequently:true});
     checkCtx.drawImage(result,0,0);
     result.close();
-    const original=ctx.getImageData(0,0,canvas.width,canvas.height).data;
-    const exported=checkCtx.getImageData(0,0,canvas.width,canvas.height).data;
+    const exported=checkCtx.getImageData(0,0,width,height).data;
     assert(original.every((pixel,index)=>pixel===exported[index]),"미리보기와 PNG 픽셀이 다릅니다.");
     return blob;
   }
