@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="사진과 한글 문구를 조합해 SNS 게시물을 만드는 이미지 편집기">
+<title>POSTROOM — SNS 이미지 편집기</title>
+<style>
+:root{color-scheme:light;--ink:#1b1723;--muted:#635d70;--line:#e4e0ed;--wash:#f2f0f7;--purple:#5733c6;--deep:#170d2e;--lime:#ddfa79}
+*{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.5 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.46}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8865f7;outline-offset:2px}a{color:var(--purple)}.top{background:var(--deep);color:white}.top-inner,.shell{max-width:1440px;margin:auto;padding-inline:clamp(16px,4vw,58px)}.top-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:.11em}.mark{background:var(--lime);color:var(--deep);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;letter-spacing:0;font-size:21px}.top a{color:#f2eaff;font-size:.9rem;text-underline-offset:4px}.shell{padding-block:30px 42px}.intro{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:0 0 24px}.eyebrow{color:var(--purple);font-size:.82rem;font-weight:850;letter-spacing:.14em;margin:0 0 4px}h1,h2,p{margin:0}h1{font-size:clamp(1.85rem,4vw,3.1rem);letter-spacing:-.075em;line-height:1.15}.intro p:last-child{color:var(--muted);margin-top:9px}.editor{display:grid;grid-template-columns:minmax(270px,328px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden}.settings{padding:20px}.settings section+section{margin-top:19px;padding-top:17px;border-top:1px solid var(--line)}h2{font-size:1.07rem;letter-spacing:-.035em}.section-head{margin-bottom:10px}.upload{display:block;text-align:center;background:#f7f4ff;border:1px dashed #a590dc;border-radius:10px;padding:11px;color:#45278c;font-weight:800;cursor:pointer}.upload:focus-within{outline:3px solid #8865f7;outline-offset:2px}.hint,.subtle{display:block;color:var(--muted);font-size:.85rem;margin-top:6px;overflow-wrap:anywhere}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}textarea,input[type=text],select{border:1px solid #d8d2e5;border-radius:8px;padding:8px 10px;background:white;color:var(--ink);width:100%}textarea{resize:vertical;min-height:78px}.control{display:grid;grid-template-columns:69px 1fr;align-items:center;gap:8px;margin-top:8px}.control label,.control span,.field-label{font-size:.89rem;font-weight:700}.slider{display:flex;align-items:center;gap:6px}.slider input{min-width:0;width:100%;accent-color:var(--purple)}output{min-width:38px;text-align:right;font-size:.82rem;color:var(--muted)}input[type=color]{width:100%;height:32px;padding:3px;border:1px solid #d8d2e5;border-radius:7px;background:white}.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.small,.primary,.ratio,.sample{border:1px solid #dcd6e9;border-radius:9px;background:white;color:var(--ink);padding:7px 9px;font-size:.86rem;font-weight:750}.small:hover:not(:disabled),.ratio:hover,.sample:hover{border-color:var(--purple);color:var(--purple)}.primary{background:var(--purple);border-color:var(--purple);color:white;padding:10px 15px;white-space:nowrap}.primary:hover{background:#4627a8}.danger{color:#a72545}.toolbar{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.toolbar h2{margin-right:auto}.ratios{display:flex;gap:5px}.ratio[aria-pressed=true]{background:#eee7ff;color:#432094;border-color:#a38ae8}.stage{height:clamp(390px,62vh,690px);display:grid;place-items:center;background-color:#eae6f1;background-image:radial-gradient(#c9c0d6 1px,transparent 1px);background-size:16px 16px;overflow:hidden;padding:20px}.stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 15px 38px #20103539;background:repeating-conic-gradient(#dedbe5 0% 25%,#fff 0% 50%) 0 0/20px 20px;touch-action:none;cursor:grab}.stage canvas:active{cursor:grabbing}.statusbar{display:flex;align-items:start;justify-content:space-between;gap:10px;padding:10px 16px;color:var(--muted);font-size:.84rem}.statusbar output{white-space:nowrap}.statusbar .error{color:#a72146;font-weight:750}.samples{margin-top:18px;padding:15px 16px}.sample-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.sample{text-align:left;display:flex;align-items:center;gap:8px;min-width:0}.swatch{height:31px;width:31px;border-radius:8px;flex:none}.citrus{background:linear-gradient(135deg,#381452 35%,#ffd67a 36%,#f27c52 73%)}.night{background:radial-gradient(circle at 70% 24%,#fff1ae 13%,transparent 16%),linear-gradient(#23276b,#765bbb)}.pop{background:linear-gradient(45deg,#134b3a 38%,#dff47a 39%,#ff9963 72%,#6e47bc 73%)}.footer{margin-top:20px;color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.footer a{margin-left:8px}.preset-note{margin-top:9px}
+@media(max-width:760px){.shell{padding-top:20px}.intro{display:block}.editor{grid-template-columns:1fr}.settings{grid-row:2}.stage{height:clamp(300px,54vh,490px);padding:14px}.sample{justify-content:center;padding:6px;gap:4px}.swatch{width:23px;height:23px}.toolbar{padding:10px}.toolbar h2{width:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><div class="brand"><span class="mark" aria-hidden="true">✦</span> POSTROOM</div><a href="#templates">내 템플릿</a></div></header>
+<main class="shell">
+<div class="intro"><div><p class="eyebrow">SOCIAL IMAGE STUDIO</p><h1>SNS 이미지 편집기</h1><p>사진과 문구를 조합해 피드, 스토리, 밈을 만드세요.</p></div></div>
+<section class="panel settings" id="qa-summary" style="margin-bottom:20px;overflow:auto"><h2>브라우저 검사 실행 중</h2></section><div class="editor">
+<aside class="panel settings" aria-label="편집 도구">
+<section><h2 class="section-head">이미지 편집</h2><label class="upload">PNG·JPEG 이미지 열기<input class="sr" id="photo" type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg"></label><span class="hint" id="photoName">예시 배경 사용 중 · 최대 12 MB</span></section>
+<section><h2 class="section-head">문구 편집</h2><label class="sr" for="copy">이미지에 넣을 문구</label><textarea id="copy" placeholder="이미지에 넣을 문구" rows="2"></textarea>
+<div class="control"><label for="x">가로 위치</label><div class="slider"><input id="x" type="range" min="5" max="95"><output for="x"></output></div></div>
+<div class="control"><label for="y">세로 위치</label><div class="slider"><input id="y" type="range" min="5" max="95"><output for="y"></output></div></div>
+<div class="control"><label for="size">글자 크기</label><div class="slider"><input id="size" type="range" min="24" max="180"><output for="size"></output></div></div>
+<div class="control"><label for="color">글자 색상</label><input id="color" type="color"></div><span class="hint">미리보기에서 문구를 드래그해 이동할 수 있습니다.</span></section>
+<section id="templates"><h2 class="section-head">내 템플릿</h2><label class="sr" for="list">저장된 템플릿</label><select id="list"><option value="">저장된 템플릿 선택</option></select>
+<div class="row"><button class="small" id="open" type="button">불러오기</button><button class="small" id="update" type="button">수정 저장</button><button class="small danger" id="remove" type="button">삭제</button></div>
+<div class="row"><label class="sr" for="name">템플릿 이름</label><input id="name" type="text" placeholder="템플릿 이름" maxlength="60"></div>
+<div class="row"><button class="small" id="add" type="button">새 템플릿 저장</button><button class="small" id="export" type="button">JSON 내보내기</button><button class="small" id="import" type="button">JSON 가져오기</button><input class="sr" id="json" type="file" accept=".json,application/json" tabindex="-1"></div>
+<span class="hint">이 브라우저에 저장됩니다. JSON으로 백업하거나 복원할 수 있습니다.</span></section>
+</aside>
+<div>
+<section class="panel" aria-label="이미지 미리보기">
+<div class="toolbar"><h2>미리보기</h2><div class="ratios" role="group" aria-label="화면비"><button class="ratio" data-ratio="1:1" type="button">1:1</button><button class="ratio" data-ratio="4:5" type="button">4:5</button><button class="ratio" data-ratio="9:16" type="button">9:16</button></div><button class="primary" id="download" type="button">PNG 다운로드</button></div>
+<div class="stage"><canvas id="preview" aria-label="합성 이미지 미리보기"></canvas></div>
+<div class="statusbar"><span id="status" role="status" aria-live="polite">예시를 편집하거나 내 이미지를 불러오세요.</span><output id="dimensions" aria-label="출력 해상도"></output></div>
+</section>
+<section class="panel samples"><h2>게시물 예시</h2><div class="sample-grid"><button class="sample" data-demo="citrus" type="button"><span class="swatch citrus" aria-hidden="true"></span>주말 충전</button><button class="sample" data-demo="night" type="button"><span class="swatch night" aria-hidden="true"></span>오늘의 기록</button><button class="sample" data-demo="pop" type="button"><span class="swatch pop" aria-hidden="true"></span>오늘도 업로드</button></div><p class="hint preset-note">예시 배경 3종은 이 프로젝트에서 코드로 제작했습니다.</p></section>
+</div>
+</div>
+<footer class="footer"><span>업로드한 이미지는 브라우저에서 처리됩니다.</span><span><a href="https://github.com/donghee3465-pixel/postroom">소스 코드</a><a href="qa.html#test-results">검사 기록</a></span></footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const canvas = $("preview");
+const ctx = canvas.getContext("2d");
+const dimensions = Object.freeze({"1:1":[1080,1080],"4:5":[1080,1350],"9:16":[1080,1920]});
+const demos = Object.freeze({
+  citrus:{art:"citrus",text:"주말엔\n나를 충전",ratio:"4:5",x:50,y:35,size:145,color:"#fff2cc",image:null},
+  night:{art:"night",text:"오늘의 기록\n하루를 천천히",ratio:"9:16",x:50,y:54,size:112,color:"#fff2cd",image:null},
+  pop:{art:"pop",text:"오늘도\n업로드!",ratio:"1:1",x:50,y:48,size:155,color:"#fff7d9",image:null}
+});
+const templateLimit = 50;
+const textLimit = 1200;
+const imageLimit = 12 * 1024 * 1024;
+const jsonLimit = 32 * 1024 * 1024;
+const imagePattern = /^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/;
+const segmenter = new Intl.Segmenter("ko",{granularity:"grapheme"});
+const split = value => Array.from(segmenter.segment(value), entry => entry.segment);
+let state = {...demos.citrus};
+let bitmap = null;
+let fileRequest = 0;
+let operation = false;
+let templates = [];
+let drag = null;
+const validText = value => typeof value==="string" && value.length<=12000 && split(value).length<=textLimit && value.split(/\r\n|[\r\n]/u).length<=60;
+const inRange = (value,min,max) => Number.isInteger(value) && value >= min && value <= max;
+const clamp = (n,min,max) => Math.max(min,Math.min(max,n));
+function notice(message, error=false) {
+  $("status").textContent = message;
+  $("status").classList.toggle("error",error);
+}
+function ellipse(x,y,radiusX,radiusY,fill,angle=0) {
+  ctx.beginPath();
+  ctx.ellipse(x,y,radiusX,radiusY,angle,0,Math.PI*2);
+  ctx.fillStyle=fill;
+  ctx.fill();
+}
+function hill(w,h,color,points) {
+  ctx.beginPath();
+  ctx.moveTo(0,h);
+  ctx.lineTo(0,h*points[0]);
+  for (let i=1;i<points.length;i++) ctx.lineTo(w*i/(points.length-1),h*points[i]);
+  ctx.lineTo(w,h);
+  ctx.fillStyle=color;
+  ctx.fill();
+}
+function background(w,h,art) {
+  const g=ctx.createLinearGradient(0,0,w,h);
+  const palette={citrus:["#241133","#543071","#1b1027"],night:["#10163e","#4a3886","#a47fac"],pop:["#1a4235","#286651","#15392d"]}[art];
+  palette.forEach((color,i)=>g.addColorStop(i/2,color));
+  ctx.fillStyle=g;
+  ctx.fillRect(0,0,w,h);
+  if (art==="citrus") {
+    ctx.lineWidth=3;
+    ctx.strokeStyle="#e9ac7855";
+    for(let i=0;i<7;i++){
+      ctx.beginPath();
+      ctx.ellipse(w*.55,h*.89,w*(.26+i*.068),h*(.16+i*.044),-.38,0,Math.PI*2);
+      ctx.stroke();
+    }
+    const fruit=ctx.createRadialGradient(w*.53,h*.72,32,w*.55,h*.84,w*.46);
+    fruit.addColorStop(0,"#fff3a7");fruit.addColorStop(.56,"#f8a46d");fruit.addColorStop(1,"#ce4d7a");
+    ellipse(w*.55,h*.84,w*.41,h*.267,fruit,-.24);
+    ellipse(w*.79,h*.64,w*.154,h*.04,"#daf277",-.54);
+    ellipse(w*.74,h*.658,w*.086,h*.029,"#94c776",.40);
+  } else if (art==="night") {
+    for(let i=0;i<95;i++){
+      const x=((i*311+13)%1013)/1013*w;
+      const y=((i*607+21)%997)/997*h*.64;
+      ellipse(x,y,1+(i%4),1+(i%4),i%6===0?"#ffe9b8":"#ddd9ff80");
+    }
+    ellipse(w*.69,h*.23,w*.16,w*.16,"#ffeec7");
+    ellipse(w*.757,h*.198,w*.133,w*.135,"#272454");
+    hill(w,h,"#7e6599",[.77,.65,.72,.63,.79,.72]);
+    hill(w,h,"#4d3d73",[.85,.79,.72,.84,.73,.81]);
+    hill(w,h,"#232143",[.92,.89,.91,.85,.9,.87]);
+  } else {
+    for(let i=0;i<7;i++) {
+      ellipse(w*.09,h*.88,w*(.14+i*.046),h*(.12+i*.05),i%2?"#ffac73":"#def87a",-.59);
+    }
+    ellipse(w*.87,h*.13,w*.32,h*.19,"#a678eb",-.64);
+    ellipse(w*.9,h*.11,w*.19,h*.11,"#ffb779",-.64);
+    ctx.fillStyle="#d9fb85";
+    ctx.font="900 93px system-ui";
+    ctx.textAlign="center";
+    ctx.fillText("✧",w*.81,h*.80);
+  }
+}
+function font(size) {
+  return '900 '+size+'px "Malgun Gothic","Apple SD Gothic Neo","Segoe UI Emoji","Apple Color Emoji",system-ui,sans-serif';
+}
+function wrap(value,width,measure) {
+  return value.split(/\r\n|[\r\n]/u).flatMap(paragraph=>{
+    const lines=[];
+    let line="";
+    for(const part of paragraph.match(/\s+|[^\s]+/gu)??[]) {
+      if(measure(line+part)<=width) {line+=part;continue;}
+      if(line.trimEnd()) lines.push(line.trimEnd());
+      line="";
+      if(!part.trim()) continue;
+      if(measure(part)<=width) {line=part;continue;}
+      for(const cluster of split(part)) {
+        if(line && measure(line+cluster)>width){lines.push(line);line="";}
+        line+=cluster;
+      }
+    }
+    lines.push(line.trimEnd());
+    return lines;
+  });
+}
+function layout(value,requested,width,maxHeight) {
+  let size=requested;
+  let lines;
+  do {
+    ctx.font=font(size);
+    lines=wrap(value,width,line=>ctx.measureText(line).width);
+    if(lines.length*size*1.22<=maxHeight || size<=6) break;
+    size=Math.max(6,Math.floor(size*.85));
+  } while(true);
+  return {size,lines,step:size*1.22};
+}
+function draw() {
+  const [w,h]=dimensions[state.ratio];
+  if(canvas.width!==w) canvas.width=w;
+  if(canvas.height!==h) canvas.height=h;
+  ctx.clearRect(0,0,w,h);
+  if(bitmap) {
+    const scale=Math.max(w/bitmap.width,h/bitmap.height);
+    ctx.drawImage(bitmap,(w-bitmap.width*scale)/2,(h-bitmap.height*scale)/2,bitmap.width*scale,bitmap.height*scale);
+  } else background(w,h,state.art);
+  if(state.text.trim()){
+    const {size,lines,step}=layout(state.text,state.size,w*.88,h*.88);
+    const widest=Math.max(...lines.map(line=>ctx.measureText(line).width));
+    const margin=24;
+    const halfWidth=widest/2;
+    const halfHeight=lines.length*step/2;
+    const centerX=clamp(w*state.x/100,margin+halfWidth,w-margin-halfWidth);
+    const centerY=clamp(h*state.y/100,margin+halfHeight,h-margin-halfHeight);
+    ctx.font=font(size);
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    ctx.lineJoin="round";
+    ctx.lineWidth=Math.max(2,size*.055);
+    ctx.strokeStyle="#150f22ae";
+    ctx.fillStyle=state.color;
+    lines.forEach((line,index)=>{
+      const y=centerY+(index-(lines.length-1)/2)*step;
+      ctx.strokeText(line,centerX,y);
+      ctx.fillText(line,centerX,y);
+    });
+  }
+  $("dimensions").textContent=w+" × "+h+" px";
+  const stage=canvas.parentElement;
+  const shown=Math.max(1,Math.min((stage.clientWidth-40)/w,(stage.clientHeight-40)/h,1));
+  canvas.style.width=Math.round(w*shown)+"px";
+  canvas.style.height=Math.round(h*shown)+"px";
+}
+function sync() {
+  $("copy").value=state.text;
+  for(const field of ["x","y","size","color"]) $(field).value=state[field];
+  reflectPosition();
+  $("size").nextElementSibling.value=state.size+" px";
+  for(const button of document.querySelectorAll("[data-ratio]")) button.setAttribute("aria-pressed",button.dataset.ratio===state.ratio);
+  draw();
+}
+function reflectPosition() {
+  for(const field of ["x","y"]) {
+    $(field).value=state[field];
+    $(field).nextElementSibling.value=state[field]+"%";
+  }
+}
+function setImage(next) {
+  bitmap?.close();
+  bitmap=next;
+}
+function setPhotoLabel(label) { $("photoName").textContent=label; }
+function useDemo(key) {
+  fileRequest++;
+  setImage(null);
+  state={...demos[key]};
+  setPhotoLabel("예시 배경 사용 중 · 최대 12 MB");
+  sync();
+  notice("게시물 예시를 불러왔습니다.");
+}
+function readImageDimensions(bytes) {
+  const view=new DataView(bytes.buffer);
+  if(bytes.length>=24 && [137,80,78,71,13,10,26,10].every((n,i)=>bytes[i]===n) && view.getUint32(12)===0x49484452) {
+    return {type:"image/png",width:view.getUint32(16),height:view.getUint32(20)};
+  }
+  if(bytes.length>=4 && bytes[0]===255 && bytes[1]===216) {
+    let cursor=2;
+    while(cursor<bytes.length && bytes[cursor]===255) {
+      while(bytes[cursor]===255) cursor++;
+      const marker=bytes[cursor++];
+      if(marker===0xda || marker===0xd9 || cursor+2>bytes.length) break;
+      const size=view.getUint16(cursor);
+      if(size<2 || cursor+size>bytes.length) break;
+      if([0xc0,0xc1,0xc2,0xc3,0xc5,0xc6,0xc7,0xc9,0xca,0xcb,0xcd,0xce,0xcf].includes(marker) && size>=8) {
+        return {type:"image/jpeg",width:view.getUint16(cursor+5),height:view.getUint16(cursor+3)};
+      }
+      cursor+=size;
+    }
+    throw Error("JPEG 이미지의 파일 구조가 올바르지 않습니다.");
+  }
+  throw Error("지원하지 않거나 손상된 형식입니다. PNG 또는 JPEG 파일을 선택하세요.");
+}
+async function normalizeImage(file) {
+  if(file.size>imageLimit) throw Error("이미지 파일이 12 MB를 초과합니다.");
+  const bytes=new Uint8Array(await file.arrayBuffer());
+  const {type,width,height}=readImageDimensions(bytes);
+  if(!width || !height || Math.max(width,height)>12000 || width*height>40_000_000) throw Error("이미지 해상도가 지원 범위를 벗어났습니다.");
+  let decoded;
+  try { decoded=await createImageBitmap(new Blob([bytes],{type}),{imageOrientation:"from-image"}); }
+  catch { throw Error("이미지를 읽을 수 없습니다. 파일이 손상되었는지 확인하세요."); }
+  try {
+    const clean=document.createElement("canvas");
+    const scale=Math.min(1,1600/Math.max(decoded.width,decoded.height));
+    clean.width=Math.max(1,Math.round(decoded.width*scale));
+    clean.height=Math.max(1,Math.round(decoded.height*scale));
+    clean.getContext("2d").drawImage(decoded,0,0,clean.width,clean.height);
+    const data=clean.toDataURL("image/png");
+    return {data,image:await createImageBitmap(clean)};
+  } finally { decoded.close(); }
+}
+function downloadBlob(blob,filename) {
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;
+  link.download=filename;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+function savePng() {
+  const ratio=state.ratio.replace(":","x");
+  canvas.toBlob(blob=>{
+    if(!blob){notice("PNG 파일을 만들 수 없습니다.",true);return;}
+    downloadBlob(blob,"postroom-"+ratio+".png");
+    notice("PNG 파일을 만들었습니다.");
+  },"image/png");
+}
+function validateDocument(doc) {
+  if(!doc || doc.version!==1 || !Array.isArray(doc.templates) || doc.templates.length<1 || doc.templates.length>templateLimit) {
+    throw Error("템플릿 JSON의 버전 또는 필수 항목을 확인하세요.");
+  }
+  return doc.templates.map(item=>{
+    const d=item?.design;
+    if(typeof item?.name!=="string" || !item.name.trim() || item.name.length>60 ||
+       !d || !Object.hasOwn(dimensions,d.ratio) || !Object.hasOwn(demos,d.art) ||
+       !validText(d.text) ||
+       !inRange(d.x,5,95) || !inRange(d.y,5,95) || !inRange(d.size,24,180) ||
+       typeof d.color!=="string" || !/^#[0-9a-f]{6}$/i.test(d.color) ||
+       (d.image!==null && (typeof d.image!=="string" || d.image.length>16_777_216 || !imagePattern.test(d.image)))) {
+      throw Error("템플릿의 필수 항목이 없거나 값이 올바르지 않습니다.");
+    }
+    const {art,text,ratio,x,y,size,color,image}=d;
+    return {name:item.name.trim(),design:{art,text,ratio,x,y,size,color,image}};
+  });
+}
+const database = new Promise((resolve,reject)=>{
+  const request=indexedDB.open(location.pathname.endsWith("/qa.html") ? "postroom-qa" : "postroom",1);
+  request.onupgradeneeded=()=>request.result.createObjectStore("workspace");
+  request.onsuccess=()=>resolve(request.result);
+  request.onerror=()=>reject(request.error);
+});
+async function readTemplates() {
+  const db=await database;
+  return new Promise((resolve,reject)=>{
+    const request=db.transaction("workspace").objectStore("workspace").get("templates");
+    request.onerror=()=>reject(request.error);
+    request.onsuccess=()=>resolve(request.result??[]);
+  });
+}
+async function changeTemplates(change) {
+  const db=await database;
+  return new Promise((resolve,reject)=>{
+    const tx=db.transaction("workspace","readwrite");
+    const items=tx.objectStore("workspace");
+    const request=items.get("templates");
+    let next;
+    let failure;
+    request.onsuccess=()=>{
+      try {
+        next=change(request.result??[]);
+        if(next.length>templateLimit) throw Error("이 브라우저에는 템플릿을 최대 50개 저장할 수 있습니다.");
+        items.put(next,"templates");
+      } catch(error) {
+        failure=error;
+        tx.abort();
+      }
+    };
+    tx.onabort=()=>reject(failure??Error("브라우저에 저장할 수 없습니다. 저장 공간을 확인하세요."));
+    tx.oncomplete=()=>resolve(next);
+  });
+}
+function renderTemplates(selected=$("list").value) {
+  $("list").replaceChildren(new Option("저장된 템플릿 선택",""),...templates.map(t=>new Option(t.name,t.id)));
+  $("list").value=templates.some(t=>t.id===selected)?selected:"";
+  templateButtons();
+}
+function templateButtons() {
+  const selected=Boolean($("list").value);
+  for(const id of ["open","update","remove"]) $(id).disabled=operation || !selected;
+  for(const id of ["add","import"]) $(id).disabled=operation;
+  $("export").disabled=operation || !templates.length;
+}
+function currentTemplate() {return templates.find(t=>t.id===$("list").value);}
+async function templateAction(callback) {
+  if(operation) return;
+  operation=true;
+  templateButtons();
+  try {await callback();}
+  catch(error) {notice(error.message || "템플릿을 처리하지 못했습니다.",true);}
+  finally {operation=false;templateButtons();}
+}
+function templateName() {
+  const name=$("name").value.trim();
+  if(!name) throw Error("템플릿 이름을 입력하세요.");
+  return name;
+}
+async function importTemplates(file) {
+  if(file.size>jsonLimit) throw Error("JSON 파일이 32 MB를 초과합니다.");
+  let parsed;
+  try { parsed=JSON.parse(await file.text()); }
+  catch { throw Error("JSON 구문 오류가 있습니다. 기존 템플릿은 유지됩니다."); }
+  const incoming=validateDocument(parsed);
+  for(const item of incoming) {
+    if(!item.design.image) continue;
+    const {data,image}=await normalizeImage(await (await fetch(item.design.image)).blob());
+    image.close();
+    item.design.image=data;
+  }
+  const restored=incoming.map(item=>({...item,id:crypto.randomUUID()}));
+  templates=await changeTemplates(existing=>[...existing,...restored]);
+  renderTemplates(restored[0].id);
+  $("name").value=restored[0].name;
+  notice("템플릿 "+restored.length+"개를 복원했습니다.");
+}
+$("photo").addEventListener("change",async event=>{
+  const [file]=event.target.files;
+  event.target.value="";
+  if(!file) return;
+  const request=++fileRequest;
+  try {
+    const {data,image}=await normalizeImage(file);
+    if(request!==fileRequest){image.close();return;}
+    setImage(image);
+    state.image=data;
+    setPhotoLabel(file.name);
+    draw();
+    notice("이미지를 불러왔습니다.");
+  } catch(error) {if(request===fileRequest) notice(error.message+" 기존 작업은 유지됩니다.",true);}
+});
+$("copy").addEventListener("input",applyCopy);
+$("copy").addEventListener("compositionend",applyCopy);
+function applyCopy(event) {
+  if(event.isComposing) return;
+  const value=event.target.value;
+  if(!validText(value)) {
+    event.target.value=state.text;
+    notice("문구는 최대 1,200자, 60줄까지 입력할 수 있습니다. 기존 문구는 유지됩니다.",true);
+    return;
+  }
+  state.text=value;
+  draw();
+}
+for(const field of ["x","y","size","color"]) $(field).addEventListener("input",()=>{
+  state[field]=field==="color"?$(field).value:Number($(field).value);
+  if(field!=="color") $(field).nextElementSibling.value=state[field]+(field==="size"?" px":"%");
+  draw();
+});
+canvas.addEventListener("pointerdown",event=>{
+  if(!state.text.trim() || event.button!==0 || drag) return;
+  drag={id:event.pointerId,clientX:event.clientX,clientY:event.clientY,x:state.x,y:state.y};
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener("pointermove",event=>{
+  if(drag?.id!==event.pointerId) return;
+  const rect=canvas.getBoundingClientRect();
+  state.x=clamp(Math.round(drag.x+(event.clientX-drag.clientX)*100/rect.width),5,95);
+  state.y=clamp(Math.round(drag.y+(event.clientY-drag.clientY)*100/rect.height),5,95);
+  reflectPosition();
+  draw();
+});
+canvas.addEventListener("lostpointercapture",()=>{drag=null;});
+for(const button of document.querySelectorAll("[data-ratio]")) button.addEventListener("click",()=>{state.ratio=button.dataset.ratio;sync();});
+for(const button of document.querySelectorAll("[data-demo]")) button.addEventListener("click",()=>useDemo(button.dataset.demo));
+$("download").addEventListener("click",savePng);
+$("list").addEventListener("change",()=>{
+  $("name").value=currentTemplate()?.name??"";
+  templateButtons();
+});
+$("add").addEventListener("click",()=>templateAction(async()=>{
+  const item={id:crypto.randomUUID(),name:templateName(),design:{...state}};
+  templates=await changeTemplates(existing=>[...existing,item]);
+  renderTemplates(item.id);
+  notice("새 템플릿을 저장했습니다.");
+}));
+$("open").addEventListener("click",()=>templateAction(async()=>{
+  const item=currentTemplate();
+  const request=++fileRequest;
+  const image=item.design.image?await createImageBitmap(await (await fetch(item.design.image)).blob()):null;
+  if(request!==fileRequest){image?.close();return;}
+  setImage(image);
+  state={...item.design};
+  $("name").value=item.name;
+  setPhotoLabel(image?"저장된 이미지 사용 중":"예시 배경 사용 중 · 최대 12 MB");
+  sync();
+  notice("템플릿을 불러왔습니다.");
+}));
+$("update").addEventListener("click",()=>templateAction(async()=>{
+  const id=currentTemplate().id;
+  const item={id,name:templateName(),design:{...state}};
+  templates=await changeTemplates(existing=>{
+    if(!existing.some(t=>t.id===id)) throw Error("이 템플릿이 다른 탭에서 삭제되었습니다. 새로고침해 주세요.");
+    return existing.map(t=>t.id===id?item:t);
+  });
+  renderTemplates(id);
+  notice("템플릿을 수정했습니다.");
+}));
+$("remove").addEventListener("click",()=>templateAction(async()=>{
+  const item=currentTemplate();
+  if(!confirm("‘"+item.name+"’ 템플릿을 삭제할까요?")) return;
+  templates=await changeTemplates(existing=>existing.filter(t=>t.id!==item.id));
+  renderTemplates("");
+  $("name").value="";
+  notice("템플릿을 삭제했습니다.");
+}));
+$("export").addEventListener("click",()=>templateAction(async()=>{
+  templates=await readTemplates();
+  renderTemplates();
+  if(!templates.length) throw Error("내보낼 템플릿이 없습니다.");
+  const blob=new Blob([JSON.stringify({version:1,templates},null,2)],{type:"application/json"});
+  if(blob.size>jsonLimit) throw Error("템플릿 백업이 32 MB를 초과했습니다. 저장된 이미지 크기나 템플릿 수를 줄여 주세요.");
+  downloadBlob(blob,"postroom-templates.json");
+  notice("템플릿 JSON을 만들었습니다.");
+}));
+$("import").addEventListener("click",()=>$("json").click());
+$("json").addEventListener("change",event=>{
+  const [file]=event.target.files;
+  event.target.value="";
+  if(file) templateAction(()=>importTemplates(file));
+});
+new ResizeObserver(draw).observe(canvas.parentElement);
+if(document.fonts) document.fonts.ready.then(draw);
+renderTemplates();
+readTemplates().then(items=>{templates=items;renderTemplates();}).catch(()=>notice("이 브라우저에서 템플릿 저장소를 열 수 없습니다.",true));
+sync();
+</script>
+<script>(async()=>{
+  const report=[];
+  const assert=(condition,message)=>{if(!condition) throw Error(message);};
+  const rows=[];
+  const originalClick=HTMLAnchorElement.prototype.click;
+  let capture;
+  HTMLAnchorElement.prototype.click=function(){
+    if(this.href.startsWith("blob:")) capture=fetch(this.href).then(response=>response.blob());
+    else originalClick.call(this);
+  };
+  async function check(label,test) {
+    try {await test(); rows.push(true); report.push("PASS  "+label);}
+    catch(error) { rows.push(false); report.push("FAIL  "+label+" — "+error.message); }
+  }
+  const wait=async(test)=>{
+    for(let i=0;i<300;i++){if(test())return;await new Promise(resolve=>setTimeout(resolve,20));}
+    throw Error("처리가 완료되지 않았습니다.");
+  };
+  const set=(id,value)=>{
+    $(id).value=value;
+    $(id).dispatchEvent(new Event("input",{bubbles:true}));
+  };
+  const status=()=> $("status").textContent;
+  function loadFile(id,file) {
+    const files = new DataTransfer();
+    files.items.add(file);
+    $(id).files=files.files;
+    $(id).dispatchEvent(new Event("change"));
+  }
+  async function testImage(w,h,type,transparent=false) {
+    const target=document.createElement("canvas");
+    target.width=w;target.height=h;
+    const paint=target.getContext("2d");
+    paint.fillStyle="#ec7063";paint.fillRect(transparent?w/4:0,0,w,h);
+    const blob=await new Promise(resolve=>target.toBlob(resolve,type));
+    const ext=type.endsWith("jpeg")?"jpg":"png";
+    const file=new File([blob],"test."+ext,{type});
+    loadFile("photo",file);
+    await wait(()=>status().startsWith("이미지를 불러왔습니다."));
+  }
+  async function output() {
+    capture=null;
+    $("download").click();
+    await wait(()=>capture);
+    const blob=await capture;
+    const result=await createImageBitmap(blob);
+    assert(result.width===canvas.width && result.height===canvas.height,"해상도 불일치");
+    const checkCanvas=document.createElement("canvas");
+    checkCanvas.width=result.width;checkCanvas.height=result.height;
+    const checkCtx=checkCanvas.getContext("2d");
+    checkCtx.drawImage(result,0,0);
+    result.close();
+    const original=ctx.getImageData(0,0,canvas.width,canvas.height).data;
+    const exported=checkCtx.getImageData(0,0,canvas.width,canvas.height).data;
+    assert(original.every((pixel,index)=>pixel===exported[index]),"미리보기와 PNG 픽셀이 다릅니다.");
+    return blob;
+  }
+  async function verifyPngMetadata(blob) {
+    const bytes=await blob.arrayBuffer();
+    const view=new DataView(bytes);
+    let offset=8;
+    const chunks=[];
+    while(offset+12<=view.byteLength) {
+      const length=view.getUint32(offset);
+      const kind=String.fromCharCode(...new Uint8Array(bytes,offset+4,4));
+      chunks.push(kind);
+      offset+=length+12;
+      if(kind==="IEND") break;
+    }
+    assert(chunks.includes("IEND") && !chunks.some(kind=>["eXIf","iTXt","tEXt","zTXt"].includes(kind)),"PNG 메타데이터 검사 실패");
+  }
+  async function textCase(value) {
+    set("copy",value);
+    assert(state.text===value,"문구가 보존되지 않았습니다.");
+    await output();
+  }
+  await readTemplates();
+  await changeTemplates(()=>[]);
+  await document.fonts.ready;
+  useDemo("citrus");
+  const noSpace="가".repeat(142);
+  await check("01 긴 한글 무공백 문구 · 같은 입력의 수정 전 FAIL / 수정 후 PASS",async()=>{
+    const measure=value=>ctx.measureText(value).width;
+    ctx.font=font(100);
+    const width=950;
+    const legacyLines=[noSpace]; // 공백만으로 나눴던 초기 동작
+    assert(legacyLines.some(line=>measure(line)>width),"수정 전 결함이 재현되지 않았습니다.");
+    assert(wrap(noSpace,width,measure).every(line=>measure(line)<=width),"수정 후 폭을 초과합니다.");
+    await textCase(noSpace);
+  });
+  await check("02 한글·영문 혼합",()=>textCase("오늘의 SNS update / Hello 서울"));
+  await check("03 줄바꿈과 빈 줄",()=>textCase("첫 줄\n\nThird line"));
+  await check("04 이모지와 결합 문자",()=>textCase("👩🏽‍💻 함께 작업해요 ✨ 🇰🇷"));
+  await check("05 빈 문구",()=>textCase(""));
+  await check("06 세로 JPEG",async()=>{useDemo("night");await testImage(300,1000,"image/jpeg");await output();});
+  await check("07 가로 PNG",async()=>{useDemo("pop");await testImage(1700,300,"image/png");await output();});
+  await check("08 투명 PNG",async()=>{useDemo("pop");await testImage(400,400,"image/png",true);assert(ctx.getImageData(0,0,1,1).data[3]===0,"투명도가 손실됐습니다.");await output();});
+  await check("09 긴 영문 URL",()=>textCase("https://example.test/"+"W".repeat(440)));
+  await check("10 위치 최댓값과 색상 변경",async()=>{
+    useDemo("citrus");
+    const before=canvas.toDataURL();
+    set("x",95);set("y",95);set("size",180);set("color","#ff5522");
+    assert(before!==canvas.toDataURL() && state.x===95 && state.y===95 && state.color==="#ff5522","편집 반영 실패");await output();
+  });
+  await check("11 지원하지 않는 파일과 PNG 위장 파일 거부",async()=>{
+    const before=canvas.toDataURL();
+    loadFile("photo",new File(["<svg/>"],"invalid.svg",{type:"image/svg+xml"}));
+    await wait(()=>status().includes("지원하지 않거나"));
+    useDemo("citrus");
+    const clean=canvas.toDataURL();
+    loadFile("photo",new File(["<svg/>"],"renamed.png",{type:"image/png"}));
+    await wait(()=>status().includes("지원하지 않거나"));
+    assert(before!==clean && clean===canvas.toDataURL(),"기존 작품이 변경됐습니다.");
+  });
+  await check("12 길이 초과 문구 거부 및 기존 문구 보존",async()=>{
+    set("copy","보존되는 문구");
+    set("copy","가".repeat(1201));
+    assert(status().includes("1,200자") && $("copy").value==="보존되는 문구","이전 문구가 보존되지 않았습니다.");
+    await output();
+  });
+  for(const [key,name] of [["citrus","weekend"],["night","journal"],["pop","upload"]]) {
+    await check(demos[key].ratio+" 화면비 및 예시 PNG 픽셀 일치 · "+name,async()=>{
+      useDemo(key);
+      const blob=await output();
+      await verifyPngMetadata(blob);
+    });
+  }
+  await check("템플릿 3개 생성, 불러오기, 수정, 삭제, 저장소 재접속",async()=>{
+    for (const key of Object.keys(demos)) {
+      useDemo(key);
+      $("name").value=key;
+      $("add").click();
+      await wait(()=>!operation && status().includes("저장했습니다."));
+    }
+    assert(templates.length===3,"템플릿 3개 생성 실패");
+    $("list").value=templates[0].id;
+    $("list").dispatchEvent(new Event("change"));
+    $("open").click();
+    await wait(()=>!operation && status().includes("불러왔습니다."));
+    assert(state.text===demos.citrus.text,"문구 복원 실패");
+    $("name").value="수정된 이름";
+    $("update").click();
+    await wait(()=>!operation && status().includes("수정했습니다."));
+    const confirmOriginal=window.confirm;
+    window.confirm=()=>true;
+    $("list").value=templates[1].id;
+    $("remove").click();
+    window.confirm=confirmOriginal;
+    await wait(()=>!operation && status().includes("삭제했습니다."));
+    const reopen=indexedDB.open("postroom-qa",1);
+    const saved=await new Promise((resolve,reject)=>{
+      reopen.onerror=()=>reject(reopen.error);
+      reopen.onsuccess=()=>{
+        const request=reopen.result.transaction("workspace").objectStore("workspace").get("templates");
+        request.onsuccess=()=>resolve(request.result);
+        request.onerror=()=>reject(request.error);
+      };
+    });
+    assert(saved.length===2 && saved[0].name==="수정된 이름" && saved[1].name==="pop","저장소 재접속 결과 불일치");
+  });
+  await check("JSON 정상 내보내기 및 가져오기, 구문 오류·필수 항목 누락 거부",async()=>{
+    capture=null;
+    $("export").click();
+    await wait(()=>!operation && capture);
+    const valid=await capture;
+    const exported=await valid.text();
+    const count=templates.length;
+    loadFile("json",new File([exported],"restore.json",{type:"application/json"}));
+    await wait(()=>!operation && status().includes("복원했습니다."));
+    assert(templates.length===count*2,"정상 백업 복원 실패");
+    for(const [invalid,message] of [["{oops","구문 오류"],['{"version":1,"templates":[{}]}',"필수 항목"]]){
+      loadFile("json",new File([invalid],"invalid.json",{type:"application/json"}));
+      await wait(()=>!operation && status().includes(message));
+      assert((await readTemplates()).length===count*2,"잘못된 가져오기에서 템플릿이 변경됨");
+    }
+  });
+  const final=document.createElement("pre");
+  final.id="test-results";
+  final.textContent=rows.filter(Boolean).length+"/"+rows.length+" PASS\n"+report.join("\n");
+  document.getElementById("qa-summary").replaceChildren(final);
+  document.title="QA COMPLETE";
+})().catch(error=>{document.getElementById("qa-summary").append("QA ABORT: "+error.message);});
+
+</script></body>
+</html>
+
+
+
