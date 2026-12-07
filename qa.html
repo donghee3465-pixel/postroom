@@ -573,7 +573,15 @@ sync();
     checkCtx.drawImage(result,0,0);
     result.close();
     const exported=checkCtx.getImageData(0,0,width,height).data;
-    assert(original.every((pixel,index)=>pixel===exported[index]),"미리보기와 PNG 픽셀이 다릅니다.");
+    // Drawing a decoded PNG back onto a canvas can round RGB at partial alpha.
+    const samePixels=original.every((value,index)=>{
+      if(value===exported[index]) return true;
+      if(index%4===3) return false;
+      const alpha=original[index-index%4+3];
+      if(alpha===255) return false;
+      return Math.abs(Math.round(value*alpha/255)-Math.round(exported[index]*alpha/255))<=1;
+    });
+    assert(samePixels,"미리보기와 PNG 픽셀이 다릅니다.");
     return blob;
   }
   async function verifyPngMetadata(blob) {
@@ -652,6 +660,8 @@ sync();
     set("fontStyle","instagram");await loadFont();draw();
     const normal=canvas.toDataURL();
     set("fontStyle","tiktok");await loadFont();draw();
+    const faces=await document.fonts.load(font(24,"tiktok"),"한글 SNS Font 2026");
+    assert(faces.some(face=>face.status==="loaded"),"Pretendard 웹폰트가 로드되지 않았습니다.");
     assert(state.fontStyle==="tiktok" && normal!==canvas.toDataURL(),"글꼴 전환 미반영");
     const sample=validateDocument({version:1,templates:[{name:"SNS",design:state}]});
     assert(sample[0].design.fontStyle==="tiktok","글꼴 저장 실패");
