@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="사진과 한글 문구를 조합해 SNS 게시물을 만드는 이미지 편집기">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" crossorigin="anonymous">
 <title>POSTROOM — SNS 이미지 편집기</title>
 <style>
 :root{color-scheme:light;--ink:#1b1723;--muted:#635d70;--line:#e4e0ed;--wash:#f2f0f7;--purple:#5733c6;--deep:#170d2e;--lime:#ddfa79}
@@ -22,7 +23,7 @@
 <div class="control"><label for="x">가로 위치</label><div class="slider"><input id="x" type="range" min="5" max="95"><output for="x"></output></div></div>
 <div class="control"><label for="y">세로 위치</label><div class="slider"><input id="y" type="range" min="5" max="95"><output for="y"></output></div></div>
 <div class="control"><label for="size">글자 크기</label><div class="slider"><input id="size" type="range" min="24" max="180"><output for="size"></output></div></div>
-<div class="control"><label for="color">글자 색상</label><input id="color" type="color"></div><span class="hint">미리보기에서 문구를 드래그해 이동할 수 있습니다.</span></section>
+<div class="control"><label for="fontStyle">글꼴</label><select id="fontStyle"><option value="instagram">인스타그램 스타일</option><option value="tiktok">틱톡 스타일</option><option value="classic">기본 고딕</option></select></div><div class="control"><label for="color">글자 색상</label><input id="color" type="color"></div><span class="hint">미리보기에서 문구를 드래그해 이동할 수 있습니다.</span></section>
 <section id="templates"><h2 class="section-head">내 템플릿</h2><label class="sr" for="list">저장된 템플릿</label><select id="list"><option value="">저장된 템플릿 선택</option></select>
 <div class="row"><button class="small" id="open" type="button">불러오기</button><button class="small" id="update" type="button">수정 저장</button><button class="small danger" id="remove" type="button">삭제</button></div>
 <div class="row"><label class="sr" for="name">템플릿 이름</label><input id="name" type="text" placeholder="템플릿 이름" maxlength="60"></div>
@@ -47,9 +48,9 @@ const canvas = $("preview");
 const ctx = canvas.getContext("2d",{willReadFrequently:true});
 const dimensions = Object.freeze({"1:1":[1080,1080],"4:5":[1080,1350],"9:16":[1080,1920]});
 const demos = Object.freeze({
-  citrus:{art:"citrus",text:"주말엔\n나를 충전",ratio:"4:5",x:50,y:35,size:145,color:"#fff2cc",image:null},
-  night:{art:"night",text:"오늘의 기록\n하루를 천천히",ratio:"9:16",x:50,y:54,size:112,color:"#fff2cd",image:null},
-  pop:{art:"pop",text:"오늘도\n업로드!",ratio:"1:1",x:50,y:48,size:155,color:"#fff7d9",image:null}
+  citrus:{art:"citrus",text:"주말엔\n나를 충전",ratio:"4:5",x:50,y:35,size:145,fontStyle:"instagram",color:"#fff2cc",image:null},
+  night:{art:"night",text:"오늘의 기록\n하루를 천천히",ratio:"9:16",x:50,y:54,size:112,fontStyle:"instagram",color:"#fff2cd",image:null},
+  pop:{art:"pop",text:"오늘도\n업로드!",ratio:"1:1",x:50,y:48,size:155,fontStyle:"tiktok",color:"#fff7d9",image:null}
 });
 const templateLimit = 50;
 const textLimit = 1200;
@@ -128,8 +129,19 @@ function background(w,h,art) {
     ctx.fillText("✧",w*.81,h*.80);
   }
 }
-function font(size) {
-  return '900 '+size+'px "Malgun Gothic","Apple SD Gothic Neo","Segoe UI Emoji","Apple Color Emoji",system-ui,sans-serif';
+const fontWeights=Object.freeze({instagram:650,tiktok:900,classic:900});
+function font(size,style=state.fontStyle??"classic") {
+  const family=style==="classic"?"":'"Pretendard Variable",';
+  return fontWeights[style]+" "+size+"px "+family+'"Malgun Gothic","Apple SD Gothic Neo","Segoe UI Emoji","Apple Color Emoji",system-ui,sans-serif';
+}
+async function loadFont() {
+  const {fontStyle,text}=state;
+  if(!document.fonts || !fontStyle || fontStyle==="classic" || !text.trim()) return;
+  try { await document.fonts.load(font(24,fontStyle),text); }
+  catch { /* The system font remains available. */ }
+}
+function refreshFont() {
+  loadFont().then(draw);
 }
 function wrap(value,width,measure) {
   return value.split(/\r\n|[\r\n]/u).flatMap(paragraph=>{
@@ -205,11 +217,13 @@ function resizePreview() {
 }
 function sync() {
   $("copy").value=state.text;
+  $("fontStyle").value=state.fontStyle??"classic";
   for(const field of ["x","y","size","color"]) $(field).value=state[field];
   reflectPosition();
   $("size").nextElementSibling.value=state.size+" px";
   for(const button of document.querySelectorAll("[data-ratio]")) button.setAttribute("aria-pressed",button.dataset.ratio===state.ratio);
   draw();
+  refreshFont();
 }
 function reflectPosition() {
   for(const field of ["x","y"]) {
@@ -278,7 +292,9 @@ function downloadBlob(blob,filename) {
   link.click();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
-function savePng() {
+async function savePng() {
+  await loadFont();
+  draw();
   const ratio=state.ratio.replace(":","x");
   canvas.toBlob(blob=>{
     if(!blob){notice("PNG 파일을 만들 수 없습니다.",true);return;}
@@ -294,14 +310,14 @@ function validateDocument(doc) {
     const d=item?.design;
     if(typeof item?.name!=="string" || !item.name.trim() || item.name.length>60 ||
        !d || !Object.hasOwn(dimensions,d.ratio) || !Object.hasOwn(demos,d.art) ||
-       !validText(d.text) ||
+       !validText(d.text) || (d.fontStyle!==undefined && !Object.hasOwn(fontWeights,d.fontStyle)) ||
        !inRange(d.x,5,95) || !inRange(d.y,5,95) || !inRange(d.size,24,180) ||
        typeof d.color!=="string" || !/^#[0-9a-f]{6}$/i.test(d.color) ||
        (d.image!==null && (typeof d.image!=="string" || d.image.length>16_777_216 || !imagePattern.test(d.image)))) {
       throw Error("템플릿의 필수 항목이 없거나 값이 올바르지 않습니다.");
     }
-    const {art,text,ratio,x,y,size,color,image}=d;
-    return {name:item.name.trim(),design:{art,text,ratio,x,y,size,color,image}};
+    const {art,text,ratio,x,y,size,color,image,fontStyle="classic"}=d;
+    return {name:item.name.trim(),design:{art,text,ratio,x,y,size,color,image,fontStyle}};
   });
 }
 const database = new Promise((resolve,reject)=>{
@@ -410,7 +426,13 @@ function applyCopy(event) {
   }
   state.text=value;
   draw();
+  refreshFont();
 }
+$("fontStyle").addEventListener("input",()=>{
+  state.fontStyle=$("fontStyle").value;
+  draw();
+  refreshFont();
+});
 for(const field of ["x","y","size","color"]) $(field).addEventListener("input",()=>{
   state[field]=field==="color"?$(field).value:Number($(field).value);
   if(field!=="color") $(field).nextElementSibling.value=state[field]+(field==="size"?" px":"%");
@@ -535,6 +557,8 @@ sync();
     await wait(()=>status().startsWith("이미지를 불러왔습니다."));
   }
   async function output() {
+    await loadFont();
+    draw();
     capture=null;
     const {width,height}=canvas;
     const original=ctx.getImageData(0,0,width,height).data;
@@ -622,6 +646,17 @@ sync();
       await verifyPngMetadata(blob);
     });
   }
+  await check("SNS 글꼴 두 가지 적용 및 PNG 확인",async()=>{
+    useDemo("citrus");
+    set("copy","한글 SNS Font 2026");
+    set("fontStyle","instagram");await loadFont();draw();
+    const normal=canvas.toDataURL();
+    set("fontStyle","tiktok");await loadFont();draw();
+    assert(state.fontStyle==="tiktok" && normal!==canvas.toDataURL(),"글꼴 전환 미반영");
+    const sample=validateDocument({version:1,templates:[{name:"SNS",design:state}]});
+    assert(sample[0].design.fontStyle==="tiktok","글꼴 저장 실패");
+    await output();
+  });
   await check("템플릿 3개 생성, 불러오기, 수정, 삭제, 저장소 재접속",async()=>{
     for (const key of Object.keys(demos)) {
       useDemo(key);
