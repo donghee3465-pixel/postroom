@@ -19,7 +19,7 @@ body{font-family:"Pretendard Variable",system-ui,sans-serif}.top{border-bottom:1
 textarea,input[type=text],select,input[type=color]{background:#101b23;border-color:#3a515d;color:var(--ink)}
 .small,.ratio,.sample{background:#1b2d38;border-color:#3a515d;color:var(--ink)}.primary{background:#b9f0d7;color:#12282a;border-color:#b9f0d7}.primary:hover{background:#d0f9e6}
 .ratio[aria-pressed=true],.sample[aria-pressed=true]{background:#284943;color:#dcfff1;border-color:#78b6aa}
-.stage{background-color:#0d1721;background-image:radial-gradient(#2a3c49 1px,transparent 1px);background-size:20px 20px}.stage canvas{background:repeating-conic-gradient(#31434d 0% 25%,#21313b 0% 50%) 0 0/20px 20px;box-shadow:0 15px 44px #030910a8}
+.stage{grid-template:minmax(0,1fr)/minmax(0,1fr);background-color:#0d1721;background-image:radial-gradient(#2a3c49 1px,transparent 1px);background-size:20px 20px}.stage canvas{background:repeating-conic-gradient(#31434d 0% 25%,#21313b 0% 50%) 0 0/20px 20px;box-shadow:0 15px 44px #030910a8}
 .danger,.statusbar .error{color:#ffadba}.sample-grid{gap:10px}.sample{display:block;padding:0;overflow:hidden;font-size:.9rem;line-height:1.45;text-align:left}
 .sample img{width:100%;height:clamp(62px,9vw,114px);display:block;object-fit:cover;object-position:center 70%;background:#142836}
 .sample strong,.sample small{display:block;padding-inline:10px}.sample strong{padding-top:7px}.sample small{padding-bottom:8px;color:var(--muted);font-size:.79rem}
@@ -260,7 +260,10 @@ function draw() {
 function resizePreview() {
   const {width:w,height:h}=canvas;
   const stage=canvas.parentElement;
-  const shown=Math.max(1,Math.min((stage.clientWidth-40)/w,(stage.clientHeight-40)/h,1));
+  const style=getComputedStyle(stage);
+  const availableWidth=stage.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+  const availableHeight=stage.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+  const shown=Math.min(Math.max(1,availableWidth)/w,Math.max(1,availableHeight)/h,1);
   canvas.style.width=Math.round(w*shown)+"px";
   canvas.style.height=Math.round(h*shown)+"px";
 }
@@ -704,6 +707,10 @@ sync();
       useDemo(key);
       await loadArtwork();
       assert(artworkImages.has(key),"예시 일러스트 로드 실패");
+      const frame=canvas.getBoundingClientRect();
+      const stage=canvas.parentElement.getBoundingClientRect();
+      assert(frame.width<=stage.width && frame.height<=stage.height &&
+        Math.abs(frame.width/frame.height-canvas.width/canvas.height)<.01,"화면비 유지 또는 미리보기 맞춤 실패");
       const blob=await output();
       await verifyPngMetadata(blob);
     });
