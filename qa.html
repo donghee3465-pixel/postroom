@@ -5,11 +5,25 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="사진과 한글 문구를 조합해 SNS 게시물을 만드는 이미지 편집기">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" crossorigin="anonymous">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&amp;family=Gowun+Batang:wght@700&amp;display=swap">
 <title>POSTROOM — SNS 이미지 편집기</title>
 <style>
 :root{color-scheme:light;--ink:#1b1723;--muted:#635d70;--line:#e4e0ed;--wash:#f2f0f7;--purple:#5733c6;--deep:#170d2e;--lime:#ddfa79}
 *{box-sizing:border-box}body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.5 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif}button,input,select,textarea{font:inherit}button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}button,a{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default;opacity:.46}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8865f7;outline-offset:2px}a{color:var(--purple)}.top{background:var(--deep);color:white}.top-inner,.shell{max-width:1440px;margin:auto;padding-inline:clamp(16px,4vw,58px)}.top-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:.11em}.mark{background:var(--lime);color:var(--deep);width:34px;height:34px;border-radius:10px;display:grid;place-items:center;letter-spacing:0;font-size:21px}.top a{color:#f2eaff;font-size:.9rem;text-underline-offset:4px}.shell{padding-block:30px 42px}.intro{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:0 0 24px}.eyebrow{color:var(--purple);font-size:.82rem;font-weight:850;letter-spacing:.14em;margin:0 0 4px}h1,h2,p{margin:0}h1{font-size:clamp(1.85rem,4vw,3.1rem);letter-spacing:-.075em;line-height:1.15}.intro p:last-child{color:var(--muted);margin-top:9px}.editor{display:grid;grid-template-columns:minmax(270px,328px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:20px;overflow:hidden}.settings{padding:20px}.settings section+section{margin-top:19px;padding-top:17px;border-top:1px solid var(--line)}h2{font-size:1.07rem;letter-spacing:-.035em}.section-head{margin-bottom:10px}.upload{display:block;text-align:center;background:#f7f4ff;border:1px dashed #a590dc;border-radius:10px;padding:11px;color:#45278c;font-weight:800;cursor:pointer}.upload:focus-within{outline:3px solid #8865f7;outline-offset:2px}.hint,.subtle{display:block;color:var(--muted);font-size:.85rem;margin-top:6px;overflow-wrap:anywhere}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}textarea,input[type=text],select{border:1px solid #d8d2e5;border-radius:8px;padding:8px 10px;background:white;color:var(--ink);width:100%}textarea{resize:vertical;min-height:78px}.control{display:grid;grid-template-columns:69px 1fr;align-items:center;gap:8px;margin-top:8px}.control label,.control span,.field-label{font-size:.89rem;font-weight:700}.slider{display:flex;align-items:center;gap:6px}.slider input{min-width:0;width:100%;accent-color:var(--purple)}output{min-width:38px;text-align:right;font-size:.82rem;color:var(--muted)}input[type=color]{width:100%;height:32px;padding:3px;border:1px solid #d8d2e5;border-radius:7px;background:white}.row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.small,.primary,.ratio,.sample{border:1px solid #dcd6e9;border-radius:9px;background:white;color:var(--ink);padding:7px 9px;font-size:.86rem;font-weight:750}.small:hover:not(:disabled),.ratio:hover,.sample:hover{border-color:var(--purple);color:var(--purple)}.primary{background:var(--purple);border-color:var(--purple);color:white;padding:10px 15px;white-space:nowrap}.primary:hover{background:#4627a8}.danger{color:#a72545}.toolbar{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}.toolbar h2{margin-right:auto}.ratios{display:flex;gap:5px}.ratio[aria-pressed=true]{background:#eee7ff;color:#432094;border-color:#a38ae8}.stage{height:clamp(390px,62vh,690px);display:grid;place-items:center;background-color:#eae6f1;background-image:radial-gradient(#c9c0d6 1px,transparent 1px);background-size:16px 16px;overflow:hidden;padding:20px}.stage canvas{display:block;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 15px 38px #20103539;background:repeating-conic-gradient(#dedbe5 0% 25%,#fff 0% 50%) 0 0/20px 20px;touch-action:none;cursor:grab}.stage canvas:active{cursor:grabbing}.statusbar{display:flex;align-items:start;justify-content:space-between;gap:10px;padding:10px 16px;color:var(--muted);font-size:.84rem}.statusbar output{white-space:nowrap}.statusbar .error{color:#a72146;font-weight:750}.samples{margin-top:18px;padding:15px 16px}.sample-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.sample{text-align:left;display:flex;align-items:center;gap:8px;min-width:0}.swatch{height:31px;width:31px;border-radius:8px;flex:none}.citrus{background:linear-gradient(135deg,#381452 35%,#ffd67a 36%,#f27c52 73%)}.night{background:radial-gradient(circle at 70% 24%,#fff1ae 13%,transparent 16%),linear-gradient(#23276b,#765bbb)}.pop{background:linear-gradient(45deg,#134b3a 38%,#dff47a 39%,#ff9963 72%,#6e47bc 73%)}.footer{margin-top:20px;color:var(--muted);font-size:.86rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.footer a{margin-left:8px}.preset-note{margin-top:9px}
 @media(max-width:760px){.shell{padding-top:20px}.intro{display:block}.editor{grid-template-columns:1fr}.settings{grid-row:2}.stage{height:clamp(300px,54vh,490px);padding:14px}.sample{justify-content:center;padding:6px;gap:4px}.swatch{width:23px;height:23px}.toolbar{padding:10px}.toolbar h2{width:100%}}
+
+:root{color-scheme:dark;--ink:#eaf1f1;--muted:#a8b9c1;--line:#293c48;--wash:#101a23;--purple:#a1dfce;--deep:#0b141c;--lime:#b9f0d7}
+body{font-family:"Pretendard Variable",system-ui,sans-serif}.top{border-bottom:1px solid var(--line)}.top a{color:var(--ink)}.mark{border-radius:8px}.intro h1{letter-spacing:-.055em}
+.panel{background:#172630;border-color:var(--line);border-radius:16px}.upload{background:#1d353d;border-color:#527a77;color:#d3f5e9}
+textarea,input[type=text],select,input[type=color]{background:#101b23;border-color:#3a515d;color:var(--ink)}
+.small,.ratio,.sample{background:#1b2d38;border-color:#3a515d;color:var(--ink)}.primary{background:#b9f0d7;color:#12282a;border-color:#b9f0d7}.primary:hover{background:#d0f9e6}
+.ratio[aria-pressed=true],.sample[aria-pressed=true]{background:#284943;color:#dcfff1;border-color:#78b6aa}
+.stage{background-color:#0d1721;background-image:radial-gradient(#2a3c49 1px,transparent 1px);background-size:20px 20px}.stage canvas{background:repeating-conic-gradient(#31434d 0% 25%,#21313b 0% 50%) 0 0/20px 20px;box-shadow:0 15px 44px #030910a8}
+.danger,.statusbar .error{color:#ffadba}.sample-grid{gap:10px}.sample{display:block;padding:0;overflow:hidden;font-size:.9rem;line-height:1.45;text-align:left}
+.sample img{width:100%;height:clamp(62px,9vw,114px);display:block;object-fit:cover;object-position:center 70%;background:#142836}
+.sample strong,.sample small{display:block;padding-inline:10px}.sample strong{padding-top:7px}.sample small{padding-bottom:8px;color:var(--muted);font-size:.79rem}
+@media(max-width:420px){.sample-grid{gap:6px}.sample strong,.sample small{padding-inline:6px}}
 </style>
 </head>
 <body>
@@ -23,7 +37,7 @@
 <div class="control"><label for="x">가로 위치</label><div class="slider"><input id="x" type="range" min="5" max="95"><output for="x"></output></div></div>
 <div class="control"><label for="y">세로 위치</label><div class="slider"><input id="y" type="range" min="5" max="95"><output for="y"></output></div></div>
 <div class="control"><label for="size">글자 크기</label><div class="slider"><input id="size" type="range" min="24" max="180"><output for="size"></output></div></div>
-<div class="control"><label for="fontStyle">글꼴</label><select id="fontStyle"><option value="instagram">인스타그램 스타일</option><option value="tiktok">틱톡 스타일</option><option value="classic">기본 고딕</option></select></div><div class="control"><label for="color">글자 색상</label><input id="color" type="color"></div><span class="hint">미리보기에서 문구를 드래그해 이동할 수 있습니다.</span></section>
+<div class="control"><label for="fontStyle">글꼴</label><select id="fontStyle"><option value="instagram">인스타그램 스타일</option><option value="tiktok">틱톡 스타일</option><option value="impact">볼드 헤드라인 · 검은고딕</option><option value="editorial">에디토리얼 · 고운바탕</option><option value="classic">기본 고딕</option></select></div><div class="control"><label for="color">글자 색상</label><input id="color" type="color"></div><span class="hint">미리보기에서 문구를 드래그해 이동할 수 있습니다.</span></section>
 <section id="templates"><h2 class="section-head">내 템플릿</h2><label class="sr" for="list">저장된 템플릿</label><select id="list"><option value="">저장된 템플릿 선택</option></select>
 <div class="row"><button class="small" id="open" type="button">불러오기</button><button class="small" id="update" type="button">수정 저장</button><button class="small danger" id="remove" type="button">삭제</button></div>
 <div class="row"><label class="sr" for="name">템플릿 이름</label><input id="name" type="text" placeholder="템플릿 이름" maxlength="60"></div>
@@ -36,7 +50,9 @@
 <div class="stage"><canvas id="preview" aria-label="합성 이미지 미리보기"></canvas></div>
 <div class="statusbar"><span id="status" role="status" aria-live="polite">예시를 편집하거나 내 이미지를 불러오세요.</span><output id="dimensions" aria-label="출력 해상도"></output></div>
 </section>
-<section class="panel samples"><h2>게시물 예시</h2><div class="sample-grid"><button class="sample" data-demo="citrus" type="button"><span class="swatch citrus" aria-hidden="true"></span>주말 충전</button><button class="sample" data-demo="night" type="button"><span class="swatch night" aria-hidden="true"></span>오늘의 기록</button><button class="sample" data-demo="pop" type="button"><span class="swatch pop" aria-hidden="true"></span>오늘도 업로드</button></div><p class="hint preset-note">예시 배경 3종은 이 프로젝트에서 코드로 제작했습니다.</p></section>
+<section class="panel samples"><h2>게시물 예시</h2><div class="sample-grid" role="group" aria-label="게시물 예시 선택"><button class="sample" data-demo="archive" type="button"><img src="assets/archive.webp" alt="" decoding="async"><strong>디지털 아카이브</strong><small>4:5 · 피드</small></button>
+<button class="sample" data-demo="metro" type="button"><img src="assets/metro.webp" alt="" decoding="async"><strong>도시의 막차</strong><small>9:16 · 스토리</small></button>
+<button class="sample" data-demo="signal" type="button"><img src="assets/signal.webp" alt="" decoding="async"><strong>신호 수신 중</strong><small>1:1 · 피드</small></button></div></section>
 </div>
 </div>
 <footer class="footer"><span>업로드한 이미지는 브라우저에서 처리됩니다.</span><span><a href="https://github.com/donghee3465-pixel/postroom">소스 코드</a><a href="qa.html#test-results">검사 기록</a></span></footer>
@@ -48,6 +64,9 @@ const canvas = $("preview");
 const ctx = canvas.getContext("2d",{willReadFrequently:true});
 const dimensions = Object.freeze({"1:1":[1080,1080],"4:5":[1080,1350],"9:16":[1080,1920]});
 const demos = Object.freeze({
+  archive:{"art":"archive","text":"기억을\n수집하는 밤","ratio":"4:5","x":50,"y":26,"size":117,"fontStyle":"editorial","color":"#ffe0bc","image":null},
+  metro:{"art":"metro","text":"도시의\n마지막 열차","ratio":"9:16","x":50,"y":24,"size":125,"fontStyle":"instagram","color":"#d0f3e7","image":null},
+  signal:{"art":"signal","text":"신호\n수신 중","ratio":"1:1","x":35,"y":27,"size":151,"fontStyle":"impact","color":"#c1eed5","image":null},
   citrus:{art:"citrus",text:"주말엔\n나를 충전",ratio:"4:5",x:50,y:35,size:145,fontStyle:"instagram",color:"#fff2cc",image:null},
   night:{art:"night",text:"오늘의 기록\n하루를 천천히",ratio:"9:16",x:50,y:54,size:112,fontStyle:"instagram",color:"#fff2cd",image:null},
   pop:{art:"pop",text:"오늘도\n업로드!",ratio:"1:1",x:50,y:48,size:155,fontStyle:"tiktok",color:"#fff7d9",image:null}
@@ -59,7 +78,7 @@ const jsonLimit = 32 * 1024 * 1024;
 const imagePattern = /^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/;
 const segmenter = new Intl.Segmenter("ko",{granularity:"grapheme"});
 const split = value => Array.from(segmenter.segment(value), entry => entry.segment);
-let state = {...demos.citrus};
+let state = {...demos.archive};
 let bitmap = null;
 let fileRequest = 0;
 let operation = false;
@@ -71,6 +90,30 @@ const clamp = (n,min,max) => Math.max(min,Math.min(max,n));
 function notice(message, error=false) {
   $("status").textContent = message;
   $("status").classList.toggle("error",error);
+}
+
+const artworkPaths=Object.freeze({archive:"assets/archive.webp",metro:"assets/metro.webp",signal:"assets/signal.webp"});
+const artworkImages=new Map();
+const artworkLoads=new Map();
+function loadArtwork() {
+  const key=state.art;
+  if(bitmap || !Object.hasOwn(artworkPaths,key)) return;
+  if(!artworkLoads.has(key)) {
+    const picture=new Image();
+    picture.src=artworkPaths[key];
+    artworkLoads.set(key,picture.decode().then(()=>{
+      artworkImages.set(key,picture);
+    }).catch(()=>{
+      artworkLoads.delete(key);
+    }));
+  }
+  return artworkLoads.get(key);
+}
+function drawCover(picture,w,h) {
+  const width=picture.naturalWidth??picture.width;
+  const height=picture.naturalHeight??picture.height;
+  const scale=Math.max(w/width,h/height);
+  ctx.drawImage(picture,(w-width*scale)/2,(h-height*scale)/2,width*scale,height*scale);
 }
 function ellipse(x,y,radiusX,radiusY,fill,angle=0) {
   ctx.beginPath();
@@ -88,6 +131,13 @@ function hill(w,h,color,points) {
   ctx.fill();
 }
 function background(w,h,art) {
+  if(Object.hasOwn(artworkPaths,art)) {
+    ctx.fillStyle="#122833";
+    ctx.fillRect(0,0,w,h);
+    const picture=artworkImages.get(art);
+    if(picture) drawCover(picture,w,h);
+    return;
+  }
   const g=ctx.createLinearGradient(0,0,w,h);
   const palette={citrus:["#241133","#543071","#1b1027"],night:["#10163e","#4a3886","#a47fac"],pop:["#1a4235","#286651","#15392d"]}[art];
   palette.forEach((color,i)=>g.addColorStop(i/2,color));
@@ -129,9 +179,10 @@ function background(w,h,art) {
     ctx.fillText("✧",w*.81,h*.80);
   }
 }
-const fontWeights=Object.freeze({instagram:650,tiktok:900,classic:900});
+const fontWeights=Object.freeze({instagram:650,tiktok:900,classic:900,impact:400,editorial:700});
+const fontFamilies=Object.freeze({instagram:"Pretendard Variable",tiktok:"Pretendard Variable",impact:"Black Han Sans",editorial:"Gowun Batang"});
 function font(size,style=state.fontStyle??"classic") {
-  const family=style==="classic"?"":'"Pretendard Variable",';
+  const family=fontFamilies[style]?'"'+fontFamilies[style]+'",':"";
   return fontWeights[style]+" "+size+"px "+family+'"Malgun Gothic","Apple SD Gothic Neo","Segoe UI Emoji","Apple Color Emoji",system-ui,sans-serif';
 }
 async function loadFont() {
@@ -179,10 +230,8 @@ function draw() {
   if(canvas.height!==h) canvas.height=h;
   ctx.save();
   ctx.clearRect(0,0,w,h);
-  if(bitmap) {
-    const scale=Math.max(w/bitmap.width,h/bitmap.height);
-    ctx.drawImage(bitmap,(w-bitmap.width*scale)/2,(h-bitmap.height*scale)/2,bitmap.width*scale,bitmap.height*scale);
-  } else background(w,h,state.art);
+  if(bitmap) drawCover(bitmap,w,h);
+  else background(w,h,state.art);
   if(state.text.trim()){
     const {size,lines,step}=layout(state.text,state.size,w*.88,h*.88);
     const widest=Math.max(...lines.map(line=>ctx.measureText(line).width));
@@ -195,7 +244,7 @@ function draw() {
     ctx.textAlign="center";
     ctx.textBaseline="middle";
     ctx.lineJoin="round";
-    ctx.lineWidth=Math.max(2,size*.055);
+    ctx.lineWidth=Math.max(1.5,size*(!bitmap && Object.hasOwn(artworkPaths,state.art) ? .021 : .055));
     ctx.strokeStyle="#150f22ae";
     ctx.fillStyle=state.color;
     lines.forEach((line,index)=>{
@@ -222,8 +271,11 @@ function sync() {
   reflectPosition();
   $("size").nextElementSibling.value=state.size+" px";
   for(const button of document.querySelectorAll("[data-ratio]")) button.setAttribute("aria-pressed",button.dataset.ratio===state.ratio);
+  for(const button of document.querySelectorAll("[data-demo]")) {
+    button.setAttribute("aria-pressed",!bitmap && button.dataset.demo===state.art);
+  }
   draw();
-  refreshFont();
+  Promise.all([loadFont(),loadArtwork()]).then(draw);
 }
 function reflectPosition() {
   for(const field of ["x","y"]) {
@@ -293,7 +345,7 @@ function downloadBlob(blob,filename) {
   setTimeout(()=>URL.revokeObjectURL(url),30000);
 }
 async function savePng() {
-  await loadFont();
+  await Promise.all([loadFont(),loadArtwork()]);
   draw();
   const ratio=state.ratio.replace(":","x");
   canvas.toBlob(blob=>{
@@ -410,7 +462,7 @@ $("photo").addEventListener("change",async event=>{
     setImage(image);
     state.image=data;
     setPhotoLabel(file.name);
-    draw();
+    sync();
     notice("이미지를 불러왔습니다.");
   } catch(error) {if(request===fileRequest) notice(error.message+" 기존 작업은 유지됩니다.",true);}
 });
@@ -557,7 +609,7 @@ sync();
     await wait(()=>status().startsWith("이미지를 불러왔습니다."));
   }
   async function output() {
-    await loadFont();
+    await Promise.all([loadFont(),loadArtwork()]);
     draw();
     capture=null;
     const {width,height}=canvas;
@@ -647,9 +699,11 @@ sync();
     assert(status().includes("1,200자") && $("copy").value==="보존되는 문구","이전 문구가 보존되지 않았습니다.");
     await output();
   });
-  for(const [key,name] of [["citrus","weekend"],["night","journal"],["pop","upload"]]) {
+  for(const [key,name] of [["archive","디지털 아카이브"],["metro","도시의 막차"],["signal","신호 수신 중"]]) {
     await check(demos[key].ratio+" 화면비 및 예시 PNG 픽셀 일치 · "+name,async()=>{
       useDemo(key);
+      await loadArtwork();
+      assert(artworkImages.has(key),"예시 일러스트 로드 실패");
       const blob=await output();
       await verifyPngMetadata(blob);
     });
@@ -667,8 +721,19 @@ sync();
     assert(sample[0].design.fontStyle==="tiktok","글꼴 저장 실패");
     await output();
   });
+  await check("검은고딕·고운바탕 웹폰트 및 템플릿 복원",async()=>{
+    useDemo("signal");
+    for(const style of ["impact","editorial"]) {
+      set("fontStyle",style);
+      const faces=await document.fonts.load(font(24,style),state.text);
+      assert(faces.some(face=>face.status==="loaded"),"웹폰트 로드 실패 · "+style);
+      const restored=validateDocument({version:1,templates:[{name:"새 표지",design:state}]});
+      assert(restored[0].design.fontStyle===style && restored[0].design.art==="signal","표지 설정 복원 실패");
+      await output();
+    }
+  });
   await check("템플릿 3개 생성, 불러오기, 수정, 삭제, 저장소 재접속",async()=>{
-    for (const key of Object.keys(demos)) {
+    for (const key of ["citrus","night","pop"]) {
       useDemo(key);
       $("name").value=key;
       $("add").click();
